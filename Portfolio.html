@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almas Samin Hasan - EEE Specialist | Dark Theme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Define the new dark, crimson-focused color palette */
+        :root {
+            --bg-primary: #363636;
+            --bg-card: #474747;
+            --text-main: #A8A7A7;
+            --accent-main: #E8175D; /* Bright Crimson */
+            --accent-secondary: #CC527A; /* Muted Rose */
+            --text-highlight: #fff;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+        }
+        
+        /* Custom Tailwind Utilities using CSS Variables */
+        .bg-primary { background-color: var(--bg-primary); }
+        .bg-card { background-color: var(--bg-card); }
+        .text-accent-main { color: var(--accent-main); }
+        .text-accent-secondary { color: var(--accent-secondary); }
+        .border-accent-main { border-color: var(--accent-main); }
+
+        /* Icon Styling */
+        .icon-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 9999px;
+            background-color: var(--accent-main);
+            color: white;
+            box-shadow: 0 4px 10px rgba(232, 23, 93, 0.4); /* Accent Shadow */
+        }
+        
+        /* Navigation and Link Hover Effects */
+        .nav-link:hover {
+            color: var(--accent-main);
+        }
+        .skill-tag {
+            background-color: #5a5a5a; /* Darker gray background for tags */
+            color: var(--text-highlight);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .btn-accent {
+            background-color: var(--accent-main);
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .btn-accent:hover {
+            background-color: var(--accent-secondary);
+        }
+
+        /* Abstract/Accordion Styling */
+        .abstract-card {
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .abstract-card:hover {
+            background-color: #555555;
+        }
+        .abstract-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+            padding-top: 0;
+        }
+        .abstract-content.open {
+            max-height: 500px; /* Large enough value to accommodate all abstracts */
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="sticky top-0 z-50 bg-card shadow-lg bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="#hero" class="text-2xl font-extrabold text-accent-main tracking-wider">
+                    ALMAS S. HASAN
+                </a>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link font-medium text-text-main transition duration-300">About Me</a>
+                    <a href="#skills" class="nav-link font-medium text-text-main transition duration-300">Skills</a>
+                    <a href="#projects" class="nav-link font-medium text-text-main transition duration-300">Projects</a>
+                    <a href="#research" class="nav-link font-medium text-text-main transition duration-300">Research</a>
+                    <a href="#education" class="nav-link font-medium text-text-main transition duration-300">Education</a>
+                    <a href="#contact" class="nav-link font-medium text-text-main transition duration-300">Contact</a>
+                </nav>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-text-main hover:text-accent-main">
+                    ☰
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-card border-t border-gray-600">
+            <a href="#about" class="block px-4 py-2 text-sm text-text-main hover:bg-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">About Me</a>
+            <a href="#skills" class="block px-4 py-2 text-sm text-text-main hover:bg-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Skills</a>
+            <a href="#projects" class="block px-4 py-2 text-sm text-text-main hover:bg-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Projects</a>
+            <a href="#research" class="block px-4 py-2 text-sm text-text-main hover:bg-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Research</a>
+            <a href="#education" class="block px-4 py-2 text-sm text-text-main hover:bg-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Education</a>
+            <a href="#contact" class="block px-4 py-2 text-sm text-text-main hover:bg-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-primary text-text-main py-24 md:py-32 border-b border-gray-600">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="md:flex md:items-center md:text-left text-center">
+                    
+                    <div class="md:w-3/5 lg:w-2/3 md:pr-12">
+                        
+                        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
+                            Almas Samin Hasan
+                        </h1>
+                        <p class="mt-3 text-xl sm:text-2xl font-medium text-accent-main">
+                            Electrical & Electronic Engineering Graduate
+                        </p>
+                        <p class="mt-2 text-xl font-light text-accent-secondary">
+                             Well-versed in the emerging domain of AGRIVOLTAIC and microcontroller-driven systems. </p>
+                        <p class="mt-6 text-lg max-w-3xl md:mx-0 mx-auto text-gray-400">
+                            A pragmatic engineer with extensive hands-on experience in agrovoltaic systems and microcontroller-based projects, eager to drive innovation in a challenging technical environment.
+                        </p>
+                        
+                        <div class="mt-8 flex justify-center md:justify-start space-x-4">
+                            <a href="#projects" class="btn-accent hover:shadow-2xl font-semibold py-3 px-6 rounded-lg transition duration-300 shadow-xl">View Projects</a>
+                            <a href="#research" class="bg-transparent hover:bg-accent-main/10 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 border border-accent-main">View Publications</a>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 md:mt-0 md:w-2/5 lg:w-1/3 flex justify-center items-center">
+                        <div class="w-64 h-64 rounded-full border-4 border-accent-main bg-gray-700 flex items-center justify-center overflow-hidden shadow-2xl shadow-accent-main/40">
+                            <img 
+                                src="https://lh3.googleusercontent.com/d/1dLEywqnRkmlhE4u65sBdaiTZ2I9IcX7y" 
+                                alt="Profile Picture of Almas Samin Hasan" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-white mb-10 text-center">About Me & Core Strengths</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-card p-6 rounded-xl shadow-lg border-t-4 border-accent-main transition-transform hover:scale-[1.02]">
+                        <div class="icon-circle mx-auto mb-4">⚙️</div>
+                        <h3 class="text-xl font-semibold mb-2 text-text-highlight">Technical Proficiency</h3>
+                        <ul class="text-text-main text-left list-disc list-inside space-y-1">
+                            <li>Skilled in MATLAB, Proteus, Arduino IDE, and PVsyst</li>
+                            <li>Strong foundation in agrovoltaics and related research domains</li>
+                            <li>Proficient in conducting field research and practical implementations</li>
+                        </ul>
+                    </div>
+                    <div class="bg-card p-6 rounded-xl shadow-lg border-t-4 border-accent-main transition-transform hover:scale-[1.02]">
+                        <div class="icon-circle mx-auto mb-4">💡</div>
+                        <h3 class="text-xl font-semibold mb-2 text-text-highlight">Research & Innovation</h3>
+                        <ul class="text-text-main text-left list-disc list-inside space-y-1">
+                            <li>Published research on Agrivoltaic Systems (IEEE TENSYMP 2024).</li>
+                            <li>Presented work on Earth Observation Data for ML (IAC 2023).</li>
+                            <li>Demonstrates strong academic rigor and analytical skills.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-card p-6 rounded-xl shadow-lg border-t-4 border-accent-main transition-transform hover:scale-[1.02]">
+                        <div class="icon-circle mx-auto mb-4">🤝</div>
+                        <h3 class="text-xl font-semibold mb-2 text-text-highlight">Leadership & Teamwork</h3>
+                        <ul class="text-text-main text-left list-disc list-inside space-y-1">
+                            <li>Proven leadership as Treasurer of IEEE PES.</li>
+                            <li>Executive role in the Robotics Club.</li>
+                            <li>Emphasizes collaboration and critical thinking in team environments.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="bg-primary/50 py-20 md:py-24 border-t border-b border-gray-600">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-white mb-4 text-center">Technical Skills Overview</h2>
+                <p class="text-center text-text-main mb-12 max-w-3xl mx-auto">A detailed breakdown of my software, hardware, and coding proficiencies, highlighting core areas of expertise vital for modern electrical engineering roles.</p>
+                
+                <div class="grid grid-cols-1">
+                    <div class="bg-card p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-6 text-white border-b pb-3 border-accent-secondary">Software & Tool Stack</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-bold text-accent-secondary flex items-center space-x-2"><span>📈</span>Engineering Software:</h4>
+                                <div class="flex flex-wrap gap-3 mt-2">
+                                    <span class="skill-tag">MATLAB</span>
+                                    <span class="skill-tag">Proteus</span>
+                                    <span class="skill-tag">Microsoft Office</span>
+                                    <span class="skill-tag">PVsyst</span>
+                                    <span class="skill-tag">Dig Silent Power factory</span>
+                                    <span class="skill-tag">Helioscope</span>
+                                    <span class="skill-tag">AutoCAD Electrical</span>
+                                    <span class="skill-tag">Arduino IDE</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-accent-secondary flex items-center space-x-2"><span>💻</span>Coding & Embedded:</h4>
+                                <div class="flex flex-wrap gap-3 mt-2">
+                                    <span class="skill-tag">Python (Basic)</span>
+                                    <span class="skill-tag">Microcontrollers</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-accent-secondary flex items-center space-x-2"><span>✨</span>Key Focus Areas:</h4>
+                                <div class="flex flex-wrap gap-3 mt-2">
+                                    <span class="skill-tag">IoT</span>
+                                    <span class="skill-tag">Renewable Energy</span>
+                                    <span class="skill-tag">Robotics</span>
+                                    <span class="skill-tag">Research & Data Analysis</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-white mb-4 text-center">Hands-on Projects Showcase</h2>
+                <p class="text-center text-text-main mb-12 max-w-3xl mx-auto">These projects reflect my ability to apply complex theoretical knowledge to produce functional, innovative prototypes and systems.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="project-grid">
+                    <div class="project-card bg-card p-6 rounded-xl shadow-lg border-b-4 border-accent-main transition-shadow hover:shadow-2xl hover:shadow-accent-main/30">
+                        <h3 class="text-xl font-bold text-text-highlight mb-2">Smart Agrivoltaic System</h3>
+                        <p class="text-sm font-medium text-accent-secondary mb-3">Final Year Capstone / Renewable Energy</p>
+                        <p class="text-text-main mb-3">Designed and implemented a prototype to co-generate crops and solar power on the same land.</p>
+                        <ul class="text-sm text-gray-400 list-disc list-inside space-y-0.5">
+                            <li>PVsyst modeling for performance prediction.</li>
+                            <li>Microcontroller integration for system control.</li>
+                            <li>Sensor interfacing for environmental monitoring.</li>
+                        </ul>
+                        <p class="text-sm text-gray-500 mt-3"><span class="font-semibold text-accent-secondary">Skills:</span> PVsyst, Microcontroller, Sensor Interfacing</p>
+                    </div>
+
+                    <div class="project-card bg-card p-6 rounded-xl shadow-lg border-b-4 border-accent-main transition-shadow hover:shadow-2xl hover:shadow-accent-main/30">
+                        <h3 class="text-xl font-bold text-text-highlight mb-2">Robo Soccer RC Car</h3>
+                        <p class="text-sm font-medium text-accent-secondary mb-3">Robotics / Embedded Systems</p>
+                        <p class="text-text-main mb-3">Developed an Arduino-based remote-controlled car for soccer competitions.</p>
+                        <ul class="text-sm text-gray-400 list-disc list-inside space-y-0.5">
+                            <li>Arduino platform used for control logic.</li>
+                            <li>Bluetooth Communication for real-time remote commands.</li>
+                            <li>Focus on rapid command transmission and execution.</li>
+                        </ul>
+                        <p class="text-sm text-gray-500 mt-3"><span class="font-semibold text-accent-secondary">Skills:</span> Arduino, Bluetooth, Robotics</p>
+                    </div>
+
+                    <div class="project-card bg-card p-6 rounded-xl shadow-lg border-b-4 border-accent-main transition-shadow hover:shadow-2xl hover:shadow-accent-main/30">
+                        <h3 class="text-xl font-bold text-text-highlight mb-2">Automatic Gas Alarm System</h3>
+                        <p class="text-sm font-medium text-accent-secondary mb-3">IoT / Safety Systems</p>
+                        <p class="text-text-main mb-3">A microcontroller-based system for automated gas leak detection and safety alerts.</p>
+                        <ul class="text-sm text-gray-400 list-disc list-inside space-y-0.5">
+                            <li>Automated detection protocol using gas sensors.</li>
+                            <li>Integrated SOS function to alert owners' phones.</li>
+                            <li>Demonstrated effective integration of safety and communication protocols.</li>
+                        </ul>
+                        <p class="text-sm text-gray-500 mt-3"><span class="font-semibold text-accent-secondary">Skills:</span> Microcontroller, Sensor Interfacing, Communication</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="research" class="bg-primary/50 py-20 md:py-24 border-t border-b border-gray-600">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-white mb-4 text-center">Research and Publications</h2>
+                <p class="text-center text-text-main mb-12 max-w-3xl mx-auto">Click on a paper title to view its abstract and the link to the full publication.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <div class="abstract-card bg-card p-6 rounded-xl shadow-lg border-l-4 border-accent-main" onclick="toggleAbstract(this)">
+                        <span class="text-xs font-semibold text-accent-secondary uppercase tracking-wider">IEEE TENSYMP Conference 2024</span>
+                        <h3 class="text-xl font-bold text-text-highlight mt-1 mb-2">Impact of Shading on Paddy Field: A Case Study in Bangladesh Towards Agrivoltaic (View Abstract)</h3>
+                        
+                        <div class="abstract-content">
+                            <p class="text-text-main text-sm">
+                                <span class="font-semibold text-accent-main">Abstract:</span> Agrivoltaics is the dual use of land by combining agricultural crop production with a photovoltaic (PV) system. In this work, the impact of shading has been analyzed on a particular crop to understand the future prospects of the agrivoltaic system on that land. A set up is made on land situated in the Bogura district of Bangladesh. A total of 15 sample crops have been considered from both the shaded and unshaded regions to investigate the grain number, height of the crops, perimeter, and number of small branches. It is evident from the study that, unshaded sample crops have a higher number of grains, have a greater height, and have a larger perimeter than shaded region crops. Though there are some dissimilarities, such as the shaded region sample crop showing a higher grain number, the total grain number shows that unshaded region crops have a higher number of grains. All the data did not exceed the average 30% difference between shaded and unshaded data, which ensures the future implementation prospects of agrivoltaic in that field. </p>
+                            <a href="https://ieeexplore.ieee.org/document/10752268" target="_blank" class="text-accent-main hover:text-accent-secondary font-semibold text-sm mt-3 inline-block">
+                                🔗 Click to view the full paper
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="abstract-card bg-card p-6 rounded-xl shadow-lg border-l-4 border-accent-main" onclick="toggleAbstract(this)">
+                        <span class="text-xs font-semibold text-accent-secondary uppercase tracking-wider">ICPS 2023 - International Conference on Power System</span>
+                        <h3 class="text-xl font-bold text-text-highlight mt-1 mb-2">Design & Analysis of Smart Agrivoltaic Monitoring System: Bangladesh Perspective (View Abstract)</h3>
+                        
+                        <div class="abstract-content">
+                            <p class="text-text-main text-sm">
+                                <span class="font-semibold text-accent-main">Abstract:</span> This study proposes an agrivoltaic monitoring system that is designed based on land in Bangladesh. The simulation part of the study considers the rainy condition of the location to understand the impact on the energy harvesting of the system. The required amount of water for irrigation and the number of solar photovoltaic (PV) panels are calculated considering the rainfall and shadow impact, respectively. The study shows that the designed monitoring system utilizes a small amount of energy from the agrivoltaic system, where around 2665 PV modules can be set up on 1 hectare of land. A 1.5 kW pump is required, which has a flow rate of 120 L/min considering the rainfall of the area, to irrigate the land. The designed system can automatically turn on the irrigation based on the sensor data and can be controlled and monitored remotely. </p>
+                            <a href="https://ieeexplore.ieee.org/document/10428750" target="_blank" class="text-accent-main hover:text-accent-secondary font-semibold text-sm mt-3 inline-block">
+                                🔗 Click to view the full paper
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="abstract-card bg-card p-6 rounded-xl shadow-lg border-l-4 border-accent-main" onclick="toggleAbstract(this)">
+                        <span class="text-xs font-semibold text-accent-secondary uppercase tracking-wider">IAC 2023 - International Astronautical Congress</span>
+                        <h3 class="text-xl font-bold text-text-highlight mt-1 mb-2">Earth Observation Data For Machine Learning: A Comprehensive Approach... (View Abstract)</h3>
+                        
+                        <div class="abstract-content">
+                            <p class="text-text-main text-sm">
+                                <span class="font-semibold text-accent-main">Abstract:</span> Big Data, cloud-based operations, Internet of Things and crowdsourcing are the recently developed information and web-based technologies. However finding data sets for these Earth observation (EO) data processing systems requires tremendous labor. In addition data acquisition, communication, processing, dissemination, and archiving seems to be difficult and time-consuming as classified datasets are difficult to find. Some novel approaches must be found for taking preparation for data analysis, extracting information from large data sets, and promptly making the information much more accessible to researchers. We developed a method for processing EO data for machine learning that includes cutting-edge technology with the infrastructure of EO data processing. The website we created offers tools like in-depth search choices, data filtering, and data previewing to help users identify and select the most relevant and superior data for their use in research projects. In order to facilitate the researcher's work, we have created a Python script and a Chrome extension that allow users to search for and download data sets according to certain criteria. Despite these there are a tremendous number of data that gets corrupted and becomes futile because of the image quality, focus, solar are radiation and cloud coverage; welcoming these data alongside the clear perfect images occupies ample space and prevent sending useful images to earth station for analysis as there is an onboard space shortage for storing. To solve this problem we developed an algorithm latched with ML which not only is capable of comparing effectively but also sends flawless images by excluding the faulty images automatically consequently saving time as well as storage and boosting the efficiency of the research process. In a nutshell, our methodology provides a modern solution to the elderly problem of handling EO data where we use machine learning in the context of developing information and web-based technology. In addition, we can manage EO data processing systems and connect the general public to these applications much more effectively by utilizing contemporary technology and comprehending their disruptive potential. Our approach with data collecting, integration, and distribution makes it a useful tool for researchers, practitioners, and decision-makers in environmental and catastrophe management as it is scalable and customizable while finding datasets for Machine Learning applications particularly for Earth Observation
+                            </p>
+                            <a href="https://iafastro.directory/iac/paper/id/77115/summary/" target="_blank" class="text-accent-main hover:text-accent-secondary font-semibold text-sm mt-3 inline-block">
+                                🔗 Click to view the full paper
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="py-20 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-white mb-4 text-center">Academic & Leadership Journey</h2>
+                <p class="text-center text-text-main mb-12 max-w-3xl mx-auto">A timeline of my formal education and co-curricular leadership roles, showcasing commitment and organizational skills.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                    
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-6 border-b pb-2 border-gray-600">Education</h3>
+                        <div class="space-y-8">
+                            <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-1 before:w-3 before:h-3 before:bg-accent-main before:rounded-full before:border-2 before:border-bg-primary after:content-[''] after:absolute after:left-[5.5px] after:top-0 after:bottom-0 after:w-px after:bg-gray-600">
+                                <p class="text-sm text-gray-500">Ongoing</p>
+                                <h4 class="text-xl font-semibold text-text-highlight">MSc. in EEE (Power)</h4>
+                                <p class="text-text-main">BRAC University, Dhaka</p>
+                            </div>
+                            <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-1 before:w-3 before:h-3 before:bg-accent-main before:rounded-full before:border-2 before:border-bg-primary after:content-[''] after:absolute after:left-[5.5px] after:top-0 after:bottom-0 after:w-px after:bg-gray-600">
+                                <p class="text-sm text-gray-500">September 2023</p>
+                                <h4 class="text-xl font-semibold text-text-highlight">BSc. in EEE (Electronics)</h4>
+                                <p class="text-text-main">BRAC University, Dhaka | CGPA: 3.05/4.00</p>
+                            </div>
+                            <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-1 before:w-3 before:h-3 before:bg-accent-main before:rounded-full before:border-2 before:border-bg-primary after:content-[''] after:absolute after:left-[5.5px] after:top-0 after:bottom-0 after:w-px after:bg-gray-600">
+                                <p class="text-sm text-gray-500">2018</p>
+                                <h4 class="text-xl font-semibold text-text-highlight">H.S.C.</h4>
+                                <p class="text-text-main">Bogura Cantonment Public School and College | GPA: 4.83/5.00</p>
+                            </div>
+                            <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-1 before:w-3 before:h-3 before:bg-accent-main before:rounded-full before:border-2 before:border-bg-primary">
+                                <p class="text-sm text-gray-500">2016</p>
+                                <h4 class="text-xl font-semibold text-text-highlight">S.S.C.</h4>
+                                <p class="text-text-main">Bogura Cantonment Public School and College | GPA: 5.00/5.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-6 border-b pb-2 border-gray-600">Leadership & Activities</h3>
+                        <div class="space-y-8">
+                            <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-1 before:w-3 before:h-3 before:bg-accent-secondary before:rounded-full before:border-2 before:border-bg-primary after:content-[''] after:absolute after:left-[5.5px] after:top-0 after:bottom-0 after:w-px after:bg-gray-600">
+                                <p class="text-sm text-gray-500">Jan 2022 - Dec 2022</p>
+                                <h4 class="text-xl font-semibold text-text-highlight">Treasurer</h4>
+                                <p class="text-text-main">IEEE Power & Energy Society BRAC University Student Branch Chapter</p>
+                            </div>
+                            <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-1 before:w-3 before:h-3 before:bg-accent-secondary before:rounded-full before:border-2 before:border-bg-primary after:content-[''] after:absolute after:left-[5.5px] after:top-0 after:bottom-0 after:w-px after:bg-gray-600">
+                                <p class="text-sm text-gray-500">Jan 2020 - Dec 2021</p>
+                                <h4 class="text-xl font-semibold text-text-highlight">Executive</h4>
+                                <p class="text-text-main">Robotics Club of BRAC University</p>
+                            </div>
+                            <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-1 before:w-3 before:h-3 before:bg-accent-secondary before:rounded-full before:border-2 before:border-bg-primary">
+                                <p class="text-sm text-gray-500">2016 - 2019</p>
+                                <h4 class="text-xl font-semibold text-text-highlight">Organizer</h4>
+                                <p class="text-text-main">National Debate Federation Bangladesh</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-6 border-b pb-2 border-gray-600">Membership & Licenses</h3>
+                        <div class="space-y-8">
+                            <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-1 before:w-3 before:h-3 before:bg-accent-secondary before:rounded-full before:border-2 before:border-bg-primary after:content-[''] after:absolute after:left-[5.5px] after:top-0 after:bottom-0 after:w-px after:bg-gray-600">
+                                <h4 class="text-xl font-semibold text-text-highlight">Amateur Radio Operator</h4>
+                                <p class="text-text-main">Licensed and authorized to operate amateur radio equipment.</p>
+                            </div>
+                            <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-1 before:w-3 before:h-3 before:bg-accent-secondary before:rounded-full before:border-2 before:border-bg-primary">
+                                <h4 class="text-xl font-semibold text-text-highlight">IEB Member</h4>
+                                <p class="text-text-main">Member of the Institution of Engineers, Bangladesh.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="bg-card text-white py-20 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold mb-4 text-white">Let's Connect and Collaborate</h2>
+                <p class="text-lg text-text-main mb-10 max-w-2xl mx-auto">
+                    I am actively seeking roles where I can apply my expertise in EEE, particularly in areas like IoT, embedded systems, or power analysis. Reach out to discuss opportunities!
+                </p>
+                <div class="flex flex-wrap justify-center">
+                    <a href="mailto:almassaminhasan@gmail.com" class="btn-accent hover:shadow-xl font-semibold py-4 px-10 rounded-lg transition duration-300 flex items-center space-x-2 text-lg">
+                        <span>✉️ Email Me at almassaminhasan@gmail.com</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-primary py-8 border-t border-gray-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="https://www.facebook.com/almassaminhasan.ananno.3" target="_blank" rel="noopener noreferrer" class="text-white hover:text-accent-main transition duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h3V2h-3c-3.1 0-4 1.5-4 4v2H9v4h5v7h4v-7h3l-1-4h-2.5V10c0-.5-.5-1-1-1h-1z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/almas-samin-hasan-962811194/" target="_blank" rel="noopener noreferrer" class="text-white hover:text-accent-main transition duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.551-4 0v5.604h-3v-11h3v1.765c1.395-2.618 7-2.772 7 2.684v6.551z"/></svg>
+                </a>
+                <a href="https://www.researchgate.net/profile/Almas-Hasan-2?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" class="text-white hover:text-accent-main transition duration-300">
+                    <span class="font-bold text-lg leading-none w-6 h-6 flex items-center justify-center border-2 border-current rounded" title="ResearchGate">R<sup>G</sup></span>
+                </a>
+                <a href="https://scholar.google.com/citations?user=ZfFY9NYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-white hover:text-accent-main transition duration-300">
+                    <span class="text-2xl leading-none w-6 h-6 flex items-center justify-center" title="Google Scholar">🎓</span>
+                </a>
+            </div>
+
+            <p class="text-sm text-text-main">
+                &copy; <span id="current-year-dark-eee"></span> Almas Samin Hasan. All rights reserved. | Built with Tailwind CSS.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year-dark-eee').textContent = new Date().getFullYear();
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        // Abstract Toggle Functionality
+        function toggleAbstract(cardElement) {
+            // Find the abstract content div within the clicked card
+            const content = cardElement.querySelector('.abstract-content');
+            if (content) {
+                // Toggle the 'open' class for visual transition
+                content.classList.toggle('open');
+                // If it's now open, set max-height to scrollHeight to allow transition
+                if (content.classList.contains('open')) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } else {
+                    // If closing, set max-height back to 0
+                    content.style.maxHeight = "0";
+                }
+            }
+        }
+
+        // Simple Smooth Scrolling (Optional)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
